@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#091717">
+<link rel="icon" href="data:,">
+<title>Example system · Description and Operation</title>
+<meta name="description" content="The example system moves data from a local unit to a remote unit after your approval.">
+<link rel="preload" href="assets/fonts/PPLX-Serif-Beta-v2-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PPLX-Sans-Beta-v2-VF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*THEME*/
+/* Technical description parts. Theme tokens only. */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: clamp(28px, 4vw, 44px); background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.fact { background: var(--panel); padding: 18px 20px 20px; }
+.fact .mono { margin: 0 0 8px; }
+.fact p:last-child { margin: 0; font-size: 17px; line-height: 1.5; color: var(--text); }
+section .body { max-width: 1000px; }
+section .body > p, section .body > ul, section .body > ol, section .body > .ste-note, section .body > .caution, section .body > .warning, section .body > pre { max-width: 680px; }
+ul.list { margin: 0 0 16px; padding-left: 22px; } ul.list li { margin-bottom: 6px; }
+ol.seq { list-style: none; counter-reset: n; margin: 0 0 20px; padding: 0; }
+ol.seq > li { counter-increment: n; position: relative; padding: 10px 0 10px 48px; border-top: 1px solid var(--line); }
+ol.seq > li:first-child { border-top: 0; }
+ol.seq > li::before { content: counter(n); position: absolute; left: 0; top: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font: 400 13px/1 var(--mono); color: var(--muted); border: 1px solid var(--line-strong); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 24px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.5; }
+caption { text-align: left; padding: 16px 18px 8px; font: 400 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+th, td { text-align: left; vertical-align: top; padding: 12px 18px; border-top: 1px solid var(--line); }
+thead th { font: 400 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+tbody th { color: var(--text); font-weight: 500; width: 28%; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 24px 0; }
+.card { background: var(--panel); padding: 18px 20px; } .card .mono { margin: 0 0 8px; } .card p:last-child { margin: 0; font-size: 17px; }
+.ste-note { border-left: 2px solid var(--line-strong); padding: 6px 0 6px 16px; margin: 20px 0; font-size: 17px; }
+.caution, .warning { border-radius: 10px; padding: 14px 18px; margin: 20px 0; text-transform: uppercase; font-size: 15px; letter-spacing: .02em; color: var(--text); }
+.caution { border: 1.5px solid var(--focus); background: var(--focus-soft); }
+.warning { border: 1.5px solid var(--contrast); background: var(--contrast-soft); }
+.fig-note { max-width: 640px; margin: 10px auto 0; padding: 0; border: 0; text-align: center; font-size: 15px; color: var(--muted); }
+.ste-note b, .caution b, .warning b { display: inline-block; margin-right: 6px; font: 500 13px/1.4 var(--mono); letter-spacing: .08em; }
+.caution b { color: var(--focus); } .warning b { color: var(--contrast); }
+code { font-family: var(--mono); font-size: .88em; color: var(--text); }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 400 13px/1.6 var(--mono); color: var(--text); }
+details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-top: 20px; }
+summary { cursor: pointer; padding: 14px 18px; color: var(--text); font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--mono); color: var(--muted); } details[open] summary::after { content: "−"; }
+details .tbl { border: 0; border-top: 1px solid var(--line); border-radius: 0; margin: 0; }
+ol.refs { list-style: none; padding: 0; margin: 0; } ol.refs li { display: grid; grid-template-columns: 44px 1fr; padding: 8px 0; border-top: 1px solid var(--line); }
+ol.refs li:first-child { border-top: 0; } ol.refs .mono { padding-top: 3px; }
+sup.ref { font: 400 12px/0 var(--mono); margin-left: 2px; } sup.ref a { text-decoration: none; color: var(--primary); }
+@media (max-width: 760px) { .facts, .cards { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .tbl.stack thead { display: none; }
+  .tbl.stack tbody th, .tbl.stack tbody td { display: block; width: 100%; }
+  .tbl.stack tbody td { border-top: 0; padding-top: 0; }
+}
+</style>
+</head>
+<body>
+<!--
+  Template for references/technical.md. Copy to PAGE/src.html with templates/glossary.json.
+  Keep the three build markers. Give every visible text element a data-ste type:
+  desc, proc, note, safety, ui, or quote. Put every string that JavaScript shows in #ste-strings.
+  Replace the example system with the topic and every bracketed placeholder with content. Keep the section order. Delete sections that do not apply.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs></defs></svg>
+<a class="skip" href="#main" data-ste="proc">Go to section 1</a>
+
+<div class="top">
+  <span class="t" data-ste="ui">Description and Operation · Example system</span>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Change the color mode"></button>
+</div>
+
+<header class="hero wide">
+  <p class="kicker mono" data-ste="ui">Description and Operation · Issue 1 · 2026-10-06</p>
+  <h1 data-ste="ui">Example system</h1>
+  <div class="rule"></div>
+  <p class="lead" data-ste="desc">The example system moves data from a local unit to a remote unit. Each transfer waits for your approval.<sup class="ref"><a href="#r1">[1]</a></sup></p>
+  <div class="facts">
+    <div class="fact"><p class="mono" data-ste="ui">Local unit</p><p data-ste="desc">Each task starts on the local unit.</p></div>
+    <div class="fact"><p class="mono" data-ste="ui">Approval</p><p data-ste="desc">Data goes to the remote unit only after your approval.</p></div>
+    <div class="fact"><p class="mono" data-ste="ui">Receipt</p><p data-ste="desc">The system records a receipt for each task.</p></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wide" id="general" aria-labelledby="h1s">
+    <h2 id="h1s" data-ste="ui"><span class="n">1</span> General</h2>
+    <div class="body">
+      <p data-ste="desc">This document gives data about the example system and its operation. The example system has a local unit and a remote unit.<sup class="ref"><a href="#r1">[1]</a></sup></p>
+      <p data-ste="desc">In this document, a “transfer” is data that goes from the local unit to the remote unit.</p>
+    </div>
+  </section>
+
+  <section class="wide" id="parts" aria-labelledby="h2s">
+    <h2 id="h2s" data-ste="ui"><span class="n">2</span> Primary parts</h2>
+    <div class="body">
+      <div class="tbl stack">
+        <table>
+          <caption data-ste="ui">Table 1 · Primary parts</caption>
+          <thead><tr><th scope="col" data-ste="ui">Part</th><th scope="col" data-ste="ui">Function</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-ste="ui">Local unit</th><td data-ste="desc">The local unit does each step of the task. It keeps the data until you give approval for a transfer.</td></tr>
+            <tr><th scope="row" data-ste="ui">Approval gate</th><td data-ste="desc">The approval gate stops each transfer until you give approval.</td></tr>
+            <tr><th scope="row" data-ste="ui">Remote unit</th><td data-ste="desc">The remote unit does the steps that the local unit cannot do.<sup class="ref"><a href="#r1">[1]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide" id="operation" aria-labelledby="h3s">
+    <h2 id="h3s" data-ste="ui"><span class="n">3</span> Operation</h2>
+    <div class="body">
+      <p data-ste="desc">Each task starts on the local unit. If a step must use the remote unit, the task operates in this sequence:</p>
+      <ol class="seq" data-ste-list="desc">
+        <li data-ste="desc">The local unit prepares the data for the step.</li>
+        <li data-ste="desc">The approval gate shows the data and stops the task.</li>
+        <li data-ste="desc">You send the data, or you do not send the data.</li>
+        <li data-ste="desc">The system records a receipt.<sup class="ref"><a href="#r1">[1]</a></sup></li>
+      </ol>
+    </div>
+  </section>
+  <figure class="fig">
+    <div class="stage"><svg id="fig-run" role="img" aria-label="Figure 1 · Operation of an example task"></svg></div>
+    <div class="ctrl" role="group" aria-label="Controls for figure 1">
+      <button type="button" id="run-go" data-ste="proc">Start the task</button>
+      <button type="button" id="run-yes" disabled data-ste="proc">Send the data</button>
+      <button type="button" id="run-no" disabled data-ste="proc">Do not send the data</button>
+    </div>
+    <figcaption class="cap" id="fig-run-cap" aria-live="polite" data-ste="desc"></figcaption>
+    <p class="ste-note fig-note" data-ste="note"><b>NOTE:</b> The task and the data in this figure are examples.</p>
+  </figure>
+
+  <section class="wide" id="procedure" aria-labelledby="h4s">
+    <h2 id="h4s" data-ste="ui"><span class="n">4</span> Approval of a transfer</h2>
+    <div class="body">
+      <div class="caution" role="note" data-ste="safety"><b>CAUTION:</b> MAKE SURE THAT THE TRANSFER DOES NOT CONTAIN PERSONAL DATA. THE REMOTE UNIT KEEPS ALL DATA THAT IT RECEIVES.</div>
+      <ol class="seq">
+        <li data-ste="proc">Examine the data in the transfer.</li>
+        <li data-ste="proc">If the data is correct, select “Send the data”.</li>
+        <li data-ste="proc">If the data is not correct, select “Do not send the data”.</li>
+        <li data-ste="proc">Make sure that the receipt shows your decision.</li>
+      </ol>
+      <p class="ste-note" data-ste="note"><b>NOTE:</b> The system does not send data without your approval.</p>
+    </div>
+  </section>
+
+  <section class="wide" id="configurations" aria-labelledby="h5s">
+    <h2 id="h5s" data-ste="ui"><span class="n">5</span> Configurations</h2>
+    <div class="body">
+      <p data-ste="desc">The example system can use 1, 2, or 4 local units. Each configuration has one remote unit.</p>
+    </div>
+  </section>
+  <figure class="fig">
+    <div class="stage"><svg id="fig-pick" role="img" aria-label="Figure 2 · Configurations"></svg></div>
+    <div class="ctrl" role="group" aria-label="Configurations">
+      <button type="button" data-n="1" aria-pressed="true" data-ste="ui">1 local unit</button>
+      <button type="button" data-n="2" aria-pressed="false" data-ste="ui">2 local units</button>
+      <button type="button" data-n="4" aria-pressed="false" data-ste="ui">4 local units</button>
+    </div>
+    <figcaption class="cap" id="fig-pick-cap" aria-live="polite" data-ste="desc"></figcaption>
+    <p class="ste-note fig-note" data-ste="note"><b>NOTE:</b> The configurations in this figure are examples.</p>
+  </figure>
+
+  <section class="wide" id="terms" aria-labelledby="h6s">
+    <h2 id="h6s" data-ste="ui"><span class="n">6</span> Technical nouns and technical verbs</h2>
+    <div class="body">
+      <p data-ste="desc">This document uses the dictionary of ASD-STE100. It also uses the technical nouns (TN) and the technical verbs (TV) in the table in this section. Each item in this table agrees with a category in rule 1.5 or rule 1.12 of ASD-STE100.</p>
+      <details>
+        <summary data-ste="ui"><span>Technical nouns and technical verbs</span></summary>
+        <div class="tbl">
+          <table>
+            <thead><tr><th scope="col" data-ste="ui">Item</th><th scope="col" data-ste="ui">Type</th><th scope="col" data-ste="ui">Category</th></tr></thead>
+            <tbody>
+<!--GLOSSARY-->
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wide" id="references" aria-labelledby="h7s">
+    <h2 id="h7s" data-ste="ui"><span class="n">7</span> References</h2>
+    <div class="body">
+      <ol class="refs" data-ste="quote">
+        <li id="r1"><span class="mono">[1]</span><span><a href="[source URL]" target="_blank" rel="noopener">[Title]</a>. [Publisher, Date.]</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="wide"><div class="wide-in">
+  <p data-ste="desc">The information in this document is from the references in the last section. The data in the figures is an example.</p>
+  <p data-ste="desc">A script examined this document for the rules and the dictionary of ASD-STE100 Simplified Technical English, Issue 9. ASD did not examine this document. ASD-STE100 is a trademark of ASD.</p>
+</div></footer>
+
+<script type="application/json" id="ste-strings">
+{
+  "zoneSide": {"type": "ui", "text": "Remote unit"},
+  "zoneMain": {"type": "ui", "text": "Local unit"},
+  "runCount": {"type": "ui", "text": "Steps done"},
+  "pickCount": {"type": "ui", "text": "Local units in operation"},
+  "of":       {"type": "ui", "text": "of"},
+  "step":     {"type": "ui", "text": "Step"},
+  "remote":   {"type": "ui", "text": "Step on the remote unit"},
+  "unit":     {"type": "ui", "text": "Local unit"},
+  "chip":     {"type": "ui", "text": "Data for step 2"},
+  "flag":     {"type": "ui", "text": "Approval necessary"},
+  "idle":     {"type": "proc",  "text": "Select “Start the task”. The task stops for your decision."},
+  "s1":       {"type": "desc",  "text": "Step 1 operates on the local unit."},
+  "s2":       {"type": "desc",  "text": "Step 2 must use the remote unit. The approval gate stopped the task."},
+  "s2ask":    {"type": "proc",  "text": "Select “Send the data” or “Do not send the data”."},
+  "send":     {"type": "desc",  "text": "You sent the data. Step 2 operated on the remote unit."},
+  "deny":     {"type": "desc",  "text": "You did not send the data. Step 2 operated on the local unit, without the remote unit."},
+  "s3":       {"type": "desc",  "text": "Step 3 operates on the local unit."},
+  "doneSend": {"type": "desc",  "text": "The task is completed. The receipt shows one transfer."},
+  "doneDeny": {"type": "desc",  "text": "The task is completed. The receipt shows no transfer."},
+  "lblRun":   {"type": "proc",  "text": "Start the task"},
+  "lblAgain": {"type": "proc",  "text": "Start the task again"},
+  "pick1":    {"type": "desc",  "text": "One local unit operates with the remote unit."},
+  "pick2":    {"type": "desc",  "text": "Two local units operate with the remote unit."},
+  "pick4":    {"type": "desc",  "text": "Four local units operate with the remote unit. This is the maximum configuration."}
+}
+</script>
+<script>
+/*HELPERS*/
+const STE = JSON.parse(document.getElementById('ste-strings').textContent);
+const T = k => STE[k].text, U = k => T(k).toUpperCase();
+ZONES = [U('zoneSide'), U('zoneMain')];
+
+// Figure 1 · Run sequence that stops for a decision. Keep the generation guard.
+(() => {
+  const svg = $('#fig-run'), cap = $('#fig-run-cap'), goB = $('#run-go'), yesB = $('#run-yes'), noB = $('#run-no');
+  let F, S, gen = 0, phase = 'idle'; const tok = {}, ctok = {};
+  const say = (n, s) => { cap.innerHTML = (n ? `<span class="num">${T('step')} ${n} ${T('of')} 3</span> · ` : '') + s; };
+  function layout(w) {
+    const narrow = w < 560, F = frame(w, narrow ? 520 : 360, 96);
+    const p = narrow ? 12 : 16;
+    F.remote = { x: F.side.x + p, y: F.side.y + p, w: F.side.w - p * 2, h: F.side.h - p * 2 };
+    if (!narrow) {
+      const bw = (F.main.w - p * 2 - 24) / 3;
+      F.steps = [0, 1, 2].map(i => ({ x: F.main.x + p + i * (bw + 12), y: F.main.y + 56, w: bw, h: F.main.h - 72 }));
+    } else {
+      const bh = (F.main.h - p * 2 - 24 - 40) / 3;
+      F.steps = [0, 1, 2].map(i => ({ x: F.main.x + p, y: F.main.y + 40 + p + i * (bh + 12), w: F.main.w - p * 2, h: bh }));
+    }
+    F.chipAt = { x: F.steps[1].x + F.steps[1].w / 2, y: F.main.y + 30 };
+    F.chipTo = { x: F.remote.x + F.remote.w / 2, y: F.remote.y + F.remote.h / 2 };
+    return F;
+  }
+  function reset() {
+    gen++; phase = 'idle';
+    S.d.big.textContent = `0 ${T('of')} 3`; S.d.main.classList.remove('hot');
+    S.steps.forEach(s => s.set('off')); S.remote.set('off');
+    glide(S.chip, F.chipAt, 0, tok); S.chip.style.opacity = 0; S.chip.setText(T('chip'), 'c-focus');
+    yesB.disabled = noB.disabled = true; goB.textContent = T('lblRun');
+    say(0, T('idle'));
+  }
+  function build(Fx) {
+    F = Fx; const d = drawFrame(svg, F, U('runCount'));
+    S = { d, remote: block(d.mid, F.remote, T('remote')), steps: [1, 2, 3].map(i => block(d.mid, F.steps[i - 1], `${T('step')} ${i}`)), chip: chip(d.top, T('chip'), 'c-focus') };
+    reset();
+  }
+  async function run() {
+    reset(); const my = gen, live = () => my === gen;
+    phase = 'running'; goB.textContent = T('lblAgain');
+    S.steps[0].set('focus'); say(1, T('s1')); await wait(1100); if (!live()) return;
+    S.steps[0].set('on'); count(S.d.big, 0, 1, 3, ctok);
+    S.steps[1].set('focus'); S.chip.style.opacity = 1; say(2, `${T('s2')} <b>${T('s2ask')}</b>`);
+    S.d.main.classList.add('hot'); yesB.disabled = noB.disabled = false; phase = 'waiting';
+  }
+  async function decide(yes) {
+    if (phase !== 'waiting') return;
+    phase = 'running'; const my = gen, live = () => my === gen;
+    yesB.disabled = noB.disabled = true; S.d.main.classList.remove('hot');
+    if (yes) {
+      await glide(S.chip, F.chipTo, 750, tok); if (!live()) return;
+      S.chip.style.opacity = 0; S.remote.set('alt'); S.steps[1].set('off'); say(2, T('send'));
+    } else {
+      S.chip.style.opacity = 0; S.steps[1].set('on'); say(2, T('deny'));
+    }
+    count(S.d.big, 1, 2, 3, ctok); await wait(1200); if (!live()) return;
+    S.steps[2].set('focus'); say(3, T('s3')); await wait(1100); if (!live()) return;
+    S.steps[2].set('on'); count(S.d.big, 2, 3, 3, ctok);
+    say(0, `<b>${T(yes ? 'doneSend' : 'doneDeny')}</b>`);
+    phase = 'done';
+  }
+  fitFig(svg, layout, build);
+  goB.addEventListener('click', run);
+  yesB.addEventListener('click', () => decide(true));
+  noB.addEventListener('click', () => decide(false));
+})();
+
+// Figure 2 · Picker. Tiles change state one at a time and the counter counts.
+(() => {
+  const svg = $('#fig-pick'), cap = $('#fig-pick-cap'), btns = [...document.querySelectorAll('[data-n]')];
+  let n = 1, shown = 1, S, gen = 0; const ctok = {};
+  function layout(w) {
+    const narrow = w < 560, F = frame(w, narrow ? 460 : 320, 84), p = narrow ? 12 : 16;
+    F.remote = { x: F.side.x + p, y: F.side.y + p, w: F.side.w - p * 2, h: F.side.h - p * 2 };
+    const cols = narrow ? 2 : 4, rows = narrow ? 2 : 1;
+    const bw = (F.main.w - p * 2 - (cols - 1) * 12) / cols, bh = (F.main.h - p * 2 - (rows - 1) * 12) / rows;
+    F.units = [0, 1, 2, 3].map(i => ({ x: F.main.x + p + (i % cols) * (bw + 12), y: F.main.y + p + Math.floor(i / cols) * (bh + 12), w: bw, h: bh }));
+    return F;
+  }
+  function render(animate) {
+    const my = ++gen, step = animate && !reduceMotion.matches ? 110 : 0;
+    S.units.forEach((u, i) => setTimeout(() => { if (my === gen) u.set(i < n ? 'on' : 'off'); }, i * step));
+    if (animate) count(S.d.big, shown, n, 4, ctok); else S.d.big.textContent = `${n} ${T('of')} 4`;
+    shown = n; cap.textContent = T('pick' + n); press(btns, 'n', String(n));
+  }
+  fitFig(svg, layout, F => {
+    const d = drawFrame(svg, F, U('pickCount'));
+    S = { d, units: F.units.map((r, i) => block(d.mid, r, `${T('unit')} ${i + 1}`)) };
+    block(d.mid, F.remote, T('zoneSide')).set('alt');
+    render(false);
+  });
+  btns.forEach(b => b.addEventListener('click', () => { const v = +b.dataset.n; if (v !== n) { n = v; render(true); } }));
+})();
+</script>
+</body>
+</html>

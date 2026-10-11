@@ -1,0 +1,17 @@
+{
+ "note": "Warnings that a person ruled to be tagger errors. Each entry silences one warning only when its rule, its message, and its context equal the printed warning. Copy the context from the » line, so it is the complete sentence as the checker prints it. Errors cannot be silenced. Put page-specific entries in reviewed.json next to the page, in the same format.",
+ "reviewed": [
+  {
+   "rule": "1.7",
+   "message": "technical noun “rule” tagged as a verb",
+   "context": "Each item in this table agrees with a category in rule 1.5 or rule 1.12 of ASD-STE100.",
+   "why": "Tagger error. “rule” is a noun before a number."
+  },
+  {
+   "rule": "2.1",
+   "message": "long noun group “ASD-STE100 Simplified Technical English” (4 words, a TN counts as its own words)",
+   "context": "A script examined this document for the rules and the dictionary of ASD-STE100 Simplified Technical English, Issue 9.",
+   "why": "Rule 2.2. Official name of the standard, written in full."
+  }
+ ]
+}
