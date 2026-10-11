@@ -1,4 +1,4 @@
-"""Run with python -m unittest discover -s scripts -p 'test_check_text.py'."""
+"""Run with python scripts/test_check_text.py from the skill directory."""
 import contextlib
 import io
 from pathlib import Path
@@ -144,6 +144,19 @@ class CheckTextTests(unittest.TestCase):
         for warning in ["semicolon", "Latin abbreviation", "passive with a named agent", "contraction"]:
             self.assertIn(warning, output)
 
+    def test_em_dash_and_colon_warnings_are_nonfatal(self):
+        status, output = self.check(
+            '<p data-ste="desc">Two rules: keep it short \u2014 and plain.</p>')
+        self.assertEqual(status, 0)
+        self.assertIn("em dash", output)
+        self.assertIn("colon inside a sentence", output)
+
+    def test_time_and_url_colons_not_warned(self):
+        status, output = self.check(
+            '<p data-ste="desc">The call at 10:30 used https://example.com today.</p>')
+        self.assertEqual(status, 0)
+        self.assertNotIn("colon inside a sentence", output)
+
     def test_script_style_excluded_and_reported(self):
         status, output = self.check(
             f'<script>{words(40)}</script><style>{words(40)}</style>'
@@ -254,6 +267,18 @@ class CheckTextTests(unittest.TestCase):
             '<script>document.querySelector("[data-group]")</script>')
         self.assertEqual(status, 0)
         self.assertNotIn("placeholder", output)
+
+    def test_brackets_in_comments_are_not_placeholders(self):
+        status, output = self.check(
+            '<!-- Replace every [bracket] with lesson content. -->'
+            '<p data-ste="desc">This is clear.</p>')
+        self.assertEqual(status, 0)
+        self.assertNotIn("placeholder", output)
+        status, output = self.check(
+            '<!-- Replace every [bracket]. --><p data-ste="desc">[Still a placeholder]</p>')
+        self.assertEqual(status, 2)
+        self.assertIn("placeholder left in page: [Still a placeholder]", output)
+        self.assertNotIn("[bracket]", output)
 
     def test_page_top_warnings(self):
         status, output = self.check('<main><p data-ste="desc">This is clear.</p></main>')

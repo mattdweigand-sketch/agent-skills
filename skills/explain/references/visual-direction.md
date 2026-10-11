@@ -1,6 +1,6 @@
 # Visual direction
 
-Use the editorial design of the user's preferred [earlier fetch lesson](https://www.perplexity.ai/computer/a/8cd9a8b0-3794-4756-8550-e119710a1cc2), with the newer dark-teal/cyan and light-mode palette. The user selected this combination on 2026-10-06. This replaces the serif/keynote and fixed two-zone template, not the hub's teaching workflow or writing methods.
+Use the editorial design of the user's preferred [earlier fetch lesson](https://www.perplexity.ai/computer/a/8cd9a8b0-3794-4756-8550-e119710a1cc2), with the newer dark-teal/cyan and light-mode palette. The user selected this combination on 2026-10-06.
 
 ## Page structure
 
@@ -26,7 +26,7 @@ The user approved this structure on 2026-10-07. `templates/page.html` is a blank
 
 - Dark mode uses a deep teal background, lighter teal panels, off-white text, cyan emphasis, and blue selection states.
 - Light mode uses white and light-gray surfaces, dark text, teal emphasis, and blue selection states.
-- Keep the existing theme switch, visible focus indicators, and contrast between selected controls and their labels.
+- Default to light mode. Keep the existing dark-mode switch, visible focus indicators, and contrast between selected controls and their labels.
 
 ## Examples and interaction
 
@@ -39,8 +39,8 @@ The user approved this structure on 2026-10-07. `templates/page.html` is a blank
 
 ## Build and review
 
-1. Copy `templates/page.html` to the lesson's `index.html` and copy the complete `assets/` directory beside it. It includes `base.css`, `style.css`, `lesson.css`, `app.js`, and `fonts/satoshi-regular.woff2` plus `fonts/satoshi-bold.woff2`.
+1. Copy `templates/page.html` to the lesson's `index.html` and copy the complete `assets/` directory beside it.
 2. Replace every bracketed placeholder with lesson content. Add story paragraphs, options, or detail sections as the topic needs, within the idea budget.
 3. Preserve the CSS system and reuse the small toggle/theme script as appropriate. Remove unused example panels, controls, and script handlers.
-4. Apply the hub's teaching plan and all checks in `references/writing.md` to the new lesson, including retained labels and runtime text. A template's `data-ste` labels are not proof of correct language or exclusions.
+4. Apply the teaching plan from `references/teaching.md` and all checks in `references/writing.md` to the new lesson, including retained labels and runtime text. A template's `data-ste` labels are not proof of correct language or exclusions.
 5. Use the shared browser workflow to verify both themes, fonts, narrow-screen layout, every toggle and disclosure, keyboard operation, and source-link behavior.

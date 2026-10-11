@@ -1,14 +1,14 @@
 # Teach the simplest useful explanation
 
-Read before outlining and during final review. This file owns teaching simplicity. `writing.md` owns the selected writing methods. Simplicity does not mean omitting a condition that changes the answer.
+Read before outlining and during final review. This file owns teaching simplicity. `writing.md` owns the selected writing methods. `visual-direction.md` owns the page order. Simplicity does not mean omitting a condition that changes the answer.
 
 ## The retell test
 
 The main path passes when a curious 10-year-old could explain it back after one read. This tests understanding, not only short words. Three rules make it pass.
 
-1. **Simple words.** Use everyday words first. Use the real technical terms the topic needs, such as API, app, or code. Show the example before each term, then define it in one plain sentence at first use. Aim for about 12 words per sentence in the main path.
-2. **No skipped steps.** Each idea builds only on what came before. If the reader would have to guess a step, add it.
-3. **Full truth.** Simplify the words, never the facts. Keep any condition, limit, or uncertainty that changes the answer, said plainly.
+1. **Simple words.** Use everyday words first. Use the real technical terms the topic needs, such as API, app, or code. Show the example before each term, then define it in one plain sentence at first use. Do not explain one unknown term with several more unknown terms. Aim for about 12 words per sentence in the main path.
+2. **No skipped steps.** Each idea builds only on what came before. If the reader would have to guess a step, add it. State each section's conclusion directly instead of expecting the reader to infer it from a diagram.
+3. **Full truth.** Simplify the words, never the facts. Keep any condition, limit, or uncertainty that changes the answer, said plainly and beside the claim it qualifies.
 
 The main path is everything visible without opening optional sections. Put field names, code, request formats, extra numbers, limits, model names, and pricing in optional sections by default. Bring one into the main path only when the answer depends on it, and then explain it in plain words.
 
@@ -23,21 +23,13 @@ Simple words are not enough if the main path holds too many ideas. Keep the main
 
 ## Name the topic, then tell a story
 
-The top of the page names the topic and answers it in one plain sentence. For example, the title is "What [the topic] does" and the line below says what it does. A reader must know the subject before the story starts.
+`visual-direction.md` owns the page order. The top answers the user's actual question, not merely names the topic. Do not begin with a glossary, product catalog, or history unless that is the question.
 
-Then tell one short, concrete story about people and everyday things. Bring in the technology inside the story, with its real name and a plain definition. Keep the same story through the whole lesson. Put general rules and categories after the story, or in optional sections.
+Then tell one short, concrete story about people and everyday things. Bring in the technology inside the story, with its real name. Keep the same story through the whole lesson. Put general rules and categories after the story, or in optional sections.
 
 Choose the example that best shows the main idea for this topic and user. Look at where the topic is really used, such as a sales team, a support desk, a doctor's office, or a library. Do not default to the same example for every lesson. Reuse an example only when it is the best fit for the topic.
 
-## Build the explanation
-
-- Answer the user's actual question in one or two plain sentences at the top, under a title that names the topic. Do not begin with a glossary, product catalog, or history unless that is the question.
-- Keep the main path to the ideas needed to understand that answer. Introduce one idea at a time, with prerequisites before dependent ideas.
-- Use everyday words where possible. Define an unfamiliar term before relying on it. Do not explain one unknown term with several more unknown terms.
-- Show a concrete case before adding abstractions. Carry the same example through the lesson so the reader does not have to learn a new situation for every distinction.
 - Make the example show why the distinction matters. A changed condition, missing fact, or different action should change the result. Merely labeling components is not enough.
-- State each section's conclusion directly. Explain the connection between facts instead of expecting the reader to infer it from a diagram.
-- Keep optional context, code, parameters, pricing, and edge cases in expandable sections unless they are central to the question. Keep essential caveats beside the claims they qualify.
 - Prefer literal examples to analogies. Label invented examples and preserve the source's uncertainty.
 - Use real numbers from sources. If none fit, show no numbers. Never show made-up scores, prices, or outputs that look like real results.
 - End with the answer the reader should now understand, and its practical consequence. Do not end with a list of newly introduced concepts.

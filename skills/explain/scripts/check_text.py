@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the countable writing rules, not full ASD-STE100 compliance.
 
-Usage: check_text.py narration.txt | index.html
+Usage: check_text.py index.html | text.txt
 
 HTML requires data-ste="desc" (25 words/sentence) or data-ste="proc"
 (20 words/sentence). Classification is inherited by child blocks. Paragraphs
@@ -14,16 +14,17 @@ Plain text uses blank-line paragraphs and the 25-word description limit.
 Word counting preserves the original approximations: parenthetical text,
 quoted text, formulas, numbers with units, and hyphenated words count as one;
 parenthetical text is also checked separately. Warnings cover semicolons,
-Latin abbreviations, passive voice with a named agent, HTML contractions, and
-HTML main-path descriptions (outside <details>) above reading grade 4
-(approximate Flesch-Kincaid, paragraphs of 10+ words). Reading grade is a
+em dashes, colons followed by a space, Latin abbreviations, passive voice
+with a named agent, HTML contractions, and HTML main-path descriptions
+(outside <details>) above reading grade 4 (approximate Flesch-Kincaid,
+paragraphs of 10+ words). Reading grade is a
 signal for the retell test in references/teaching.md, not a pass condition.
 HTML main-path prose (desc and proc outside <details>) over about 250 words
 also warns, as a signal for the idea budget. Pages with <main> also warn when
 they lack an <h1> or an answer line (class="lead"), or when the main path has
 more than one interactive part (distinct button data-group values outside
 <details>). Leftover template placeholders such as [Topic title] outside
-script, style, pre, and code are invalid structure (exit 2).
+comments, script, style, pre, and code are invalid structure (exit 2).
 
 Exit codes: 0 = checked text passed (warnings/exclusions may remain);
 1 = count violations with complete static coverage; 2 = incomplete coverage,
@@ -34,6 +35,8 @@ HTML parsing is static, not browser visibility analysis. CSS, generated text,
 text-bearing attributes, external resources, canvas and runtime DOM changes
 require browser review. Never treat exit 0 as full rendered-page coverage.
 """
+from __future__ import annotations
+
 import re
 import sys
 from dataclasses import dataclass
@@ -49,6 +52,8 @@ LATIN = re.compile(r"\b(?:e\.g\.|i\.e\.|etc\.|viz\.|cf\.|et al\.)", re.I)
 PASSIVE = re.compile(r"\b(?:is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?"
                      r"(?:\w+ed|\w+en|\w+wn|built|made|held|sent|found|kept|set|put|done|led|told|paid|read)"
                      r"\s+by\b", re.I)
+EM_DASH = re.compile(r"\u2014")
+COLON = re.compile(r":\s")
 CONTRACTION = re.compile(r"\b\w+(?:n['’]t|['’](?:re|ve|ll|d|m))\b|\b(?:it|that|there|here|what|let)['’]s\b", re.I)
 BLOCKS = {"p", "li", "dd", "dt", "td", "th", "figcaption", "blockquote", "caption", "summary"}
 BOUNDARIES = BLOCKS | {
@@ -61,7 +66,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "param", "source", "track", "wbr"}
 MODES = {"desc", "proc", "ui", "quote"}
 PLACEHOLDER = re.compile(r"(?<!\\)\[[A-Za-z][^\]\n<>]{0,80}\]")
-NON_PROSE = re.compile(r"<(script|style|pre|code)\b.*?</\1\s*>", re.S | re.I)
+NON_PROSE = re.compile(r"<!--.*?-->|<(script|style|pre|code)\b.*?</\1\s*>", re.S | re.I)
 
 
 @dataclass
@@ -264,6 +269,10 @@ def main(argv=None):
                 errors.append(f"paragraph {i}: {n} words (max {max_words}): {s.strip()[:90]}")
         if ";" in para:
             warnings.append(f"paragraph {i}: semicolon")
+        if EM_DASH.search(para):
+            warnings.append(f"paragraph {i}: em dash")
+        if COLON.search(para):
+            warnings.append(f"paragraph {i}: colon inside a sentence")
         for m in LATIN.findall(para):
             warnings.append(f"paragraph {i}: Latin abbreviation '{m}'")
         for m in PASSIVE.finditer(para):

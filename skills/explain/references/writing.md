@@ -6,7 +6,7 @@ Read before writing visible lesson text and again during final review.
 
 These methods paraphrase selected writing rules from the user-supplied ASD-STE100 Simplified Technical English, Issue 9, dated 2025-01-15, Part 1. Rule identifiers below provide traceability. The full standard and its controlled dictionary are not bundled.
 
-Use these methods for any topic or situation. They govern explanation, not visual design. Use ordinary clear vocabulary without enforcing the controlled dictionary. This is a selected-methods adaptation, not full STE implementation. Do not describe a lesson as STE-compliant, certified, or approved by ASD.
+Use these methods for any topic or situation. They govern explanation, not visual design. Use ordinary clear vocabulary without enforcing the controlled dictionary.
 
 ## Explanation
 
@@ -33,7 +33,7 @@ When the page asks the reader to perform an action, distinguish that instruction
 
 These choices are not requirements of ASD-STE100. `teaching.md` owns explanation structure, examples, and optional depth.
 
-- Avoid filler, sales language, emojis, em dashes, and colons inside prose sentences.
+- Avoid filler, sales language, emojis, em dashes, and colons inside prose sentences. The checker warns on em dashes and colons.
 - Preserve source quotations, code, names, units, and identifiers exactly. Do not silently rewrite evidence to meet a style rule.
 
 ## Text classification
@@ -49,8 +49,8 @@ For example, use `<p data-ste="desc">The system checks access.</p>` and `<button
 
 ## Review
 
-1. Inspect the checker output from the hub's command. Fix count violations and review wording warnings, the outline, and the separate coverage and exclusion reports. A reading-grade warning flags a main-path description above about grade 4. Use it to find candidates for the retell test in `teaching.md`. Simplify the words or move detail to an optional section, but never drop a fact to lower the number. A main-path word warning flags more than about 250 words of main-path prose. Use it to check the idea budget in `teaching.md`. Top and interactive-part warnings check the page structure in `visual-direction.md`. A leftover template placeholder makes the result incomplete.
-2. Treat exit 0 as a pass only for the reported static-text scope. Exit 1 means violations, 2 means incomplete coverage, and 3 means an input error. Incomplete coverage takes precedence over violations, which are still printed. Zero checked content cannot pass. Warnings can remain at exit 0 and still require review.
+1. Run the checker named in `SKILL.md`. Its `--help` text owns exit codes and warning meanings. Fix errors, resolve incomplete coverage, and review every warning and the outline. Simplify the words or move detail to an optional section, but never drop a fact to lower the number.
+2. Treat exit 0 as a pass only for the reported static-text scope.
 3. Classify uncovered text and correct invalid classifications. Review every declared `ui` and `quote` exclusion. Confirm that actual instructions use `proc`. The checker cannot determine the semantic truth of those labels.
 4. Review rendered states and JavaScript-generated text through the shared browser-testing workflow. Static HTML checking does not execute scripts, resolve CSS visibility, or prove coverage of runtime text. Check new text in those states rather than treating a static pass as full-page verification.
 5. Check active voice, consistent terminology, ambiguous pronouns, and the outline manually. Confirm that simplification preserved conditions, uncertainty, and meaning. Word and sentence counting remain heuristic, not complete STE parsing.
