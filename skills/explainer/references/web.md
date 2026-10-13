@@ -21,7 +21,7 @@ Read when the hub routes to the web page. Use the website-building skill only fo
 
 ## Objects
 
-- Use tiles from `block()` for the things the topic is about. A tile is a large rounded rectangle with its name at the bottom left and an optional mono sub-label. Show state with `set()`. `off` is neutral, `on` is solid primary for the active state, `alt` is the secondary tint for a supporting or outside object, and `focus` is a primary outline.
+- Use tiles from `block()` for the things the topic is about. A tile is a large rounded rectangle with its name at the bottom left and an optional mono sub-label. `block()` wraps a long name by measured width and logs a console error when the name or sub-label cannot fit the tile, which fails the zero-console-errors check. Size tiles for the longest name at 375 px, or shorten the name. Show state with `set()`. `off` is neutral, `on` is solid primary for the active state, `alt` is the secondary tint for a supporting or outside object, and `focus` is a primary outline.
 - Use chips from `chip()` only for things that travel, and move them with `glide()`. `c-sec` is the default, `c-focus` marks the thing to watch, and `c-con` marks flagged or wrong items.
 - Use `doc()` for an output that fills in line by line while the work runs.
 - Turn the main zone `hot` only while a figure waits for the reader's decision.

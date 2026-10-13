@@ -4,8 +4,9 @@ Read when the hub routes to Technical description. Build one reference page, a D
 
 ## Setup
 
-1. If an import fails, run `pip install pymupdf spacy beautifulsoup4 lxml` and `python -m spacy download en_core_web_sm`.
-2. Keep the dictionary at `WORKSPACE/ste-dictionary.json`, where WORKSPACE is the workspace root. If it is not there, get the user's ASD-STE100 PDF from the attachments, or ask for it. Then run `python scripts/build_ste_dictionary.py PDF WORKSPACE/ste-dictionary.json`. Reuse the file for later pages. It is the only write outside PAGE, and deleting it removes it. Paths that start with `scripts/`, `templates/`, or `assets/` are in the skill folder.
+1. Run `bash scripts/setup_env.sh technical`. It installs or confirms the Python packages, the spaCy model, and the bundled dictionary, and prints a pass or fail line for each.
+2. The dictionary ships with the skill at `assets/ste-dictionary.json`. It is the Issue 9 word list in compact form: all 878 approved entries with their forms and meanings, and the 1320 unapproved entries reduced to their approved alternatives. No example columns, no page text, about 120 KB. Its `meta` block records the source and build date. Nothing needs to be uploaded. When a new Issue replaces Issue 9, rebuild it from a text extraction with `python scripts/build_ste_dictionary_from_text.py TEXT assets/ste-dictionary.json`. It writes the compact form and exits 1 when the entry counts drift far from the Issue 9 reference (2198 entries, 878 approved). The PDF route, `pip install pymupdf` then `python scripts/build_ste_dictionary.py PDF assets/ste-dictionary.json`, writes the full list form with no `meta` block, which the checker also reads. Paths that start with `scripts/`, `templates/`, or `assets/` are in the skill folder.
+3. Read `references/ste-guidelines.md` before drafting. It holds the rules that shape a page, the substitutions that come up most, and the technical-term pattern. Copy the AI and software terms you use from `assets/glossary-seed-ai.json` into `PAGE/glossary.json`.
 
 ## Facts
 
@@ -38,7 +39,7 @@ The checker owns the countable rules. Do these by hand.
 - Declare each technical noun and technical verb in `PAGE/glossary.json` as `[term, "TN" or "TV", category, [other forms]]`. Category keys are in `assets/ste-categories.json`. Keep the fixed-text items from `templates/glossary.json`.
 - Put code names in `<code>`. The checker reads them as quoted text. In `#ste-strings`, write them in curly quotes and turn them into `<code>` in the script.
 - Use an approved word only in its approved meaning. For example, OPEN means "that lets something go in or out", not "not resolved".
-- The checker prints alternatives for unapproved dictionary words. For words outside the dictionary, and for meanings it cannot see, use these rewrites from earlier pages. say → write or tell. cheaper → has a lower cost. fewer → a smaller number of. comes from → is from. call a tool → use a tool.
+- The checker prints alternatives for unapproved dictionary words. For words outside the dictionary, and for meanings it cannot see, use the substitutions and patterns in `references/ste-guidelines.md`.
 - If a warning is a tagger error, try a clearer sentence first. If the sentence is already the clearest one, add an entry to `PAGE/reviewed.json`. Use the format of `assets/ste-reviewed.json`, `{"reviewed": [{"rule": ..., "message": ..., "context": ..., "why": ...}]}`. Reviewed entries silence warnings only. They never silence errors.
 
 ## Build and check
@@ -46,7 +47,7 @@ The checker owns the countable rules. Do these by hand.
 1. Copy `templates/technical.html` to `PAGE/src.html` and `templates/glossary.json` to `PAGE/glossary.json`.
 2. Write the content and the glossary. Replace every bracketed placeholder.
 3. Run `python scripts/build_technical.py PAGE`. It adds the theme and the helpers from `templates/page.html`, fills in the glossary table, and copies the fonts.
-4. Run `python scripts/check_ste.py PAGE/index.html --dictionary WORKSPACE/ste-dictionary.json`. Repeat steps 2 to 4 until it exits 0. Exit 1 means errors, including a leftover bracketed placeholder or an invalid `data-ste` value, 2 means warnings that are not reviewed, and 3 means a usage error or a missing dictionary. To review a warning, copy its » line into `PAGE/reviewed.json` as the context, with the rule, the message, and the reason.
+4. Run `python scripts/check_ste.py PAGE/index.html`. It reads the bundled dictionary. Repeat steps 2 to 4 until it exits 0. Exit 1 means errors, including a leftover bracketed placeholder or an invalid `data-ste` value, 2 means warnings that are not reviewed, and 3 means a usage error or a missing dictionary. To review a warning, copy its » line into `PAGE/reviewed.json` as the context, with the rule, the message, and the reason.
 5. Read the printed topic sentences. They must make an outline of the page.
 6. Run it again with `--concordance`. Compare each approved word with its printed meaning, and check each pronoun for ambiguity. Fix mismatches.
 7. Serve the page with `python -m http.server` so the fonts load. Then run the checks in the `Check` section of `references/web.md`, except `check_text.py`.

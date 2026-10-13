@@ -284,19 +284,30 @@ function drawFrame(svg, F, label) {
   el('text', { class: 'zl', x: F.main.x + 2, y: F.main.y - 10 }, base).textContent = ZONES[1];
   return { base, mid, top, big, lab, main };
 }
-// Tile. Name at bottom left, optional mono sub-label. States: off, on, alt, focus. Long names wrap once.
+// Tile. Name at bottom left, optional mono sub-label. States: off, on, alt, focus.
 function block(parent, r, name, sub) {
+  // Wraps the name by measured width into as many lines as fit.
+  // Logs a console error when the name or sub-label cannot fit the tile, so the zero-console-errors check fails
+  // instead of text spilling past the tile. Fix by widening the tile, raising its height, or shortening the name.
   const g = el('g', { class: 'blk', 'data-s': 'off' }, parent);
   el('rect', { class: 'base', x: r.x, y: r.y, width: r.w, height: r.h, rx: 14 }, g);
-  const pad = Math.min(16, r.w * 0.1), bottom = r.y + r.h - pad - (sub ? 22 : 0);
-  const t = el('text', { class: 'bt', x: r.x + pad, y: bottom }, g);
-  t.textContent = name;
-  if (measure(t) > r.w - pad * 2 && name.includes(' ')) {
-    const i = name.lastIndexOf(' ');
-    t.textContent = name.slice(0, i); t.setAttribute('y', bottom - 20);
-    el('text', { class: 'bt', x: r.x + pad, y: bottom }, g).textContent = name.slice(i + 1);
+  const pad = Math.min(16, r.w * 0.1), maxW = r.w - pad * 2, LINE = 20, bottom = r.y + r.h - pad - (sub ? 22 : 0);
+  const probe = el('text', { class: 'bt', x: r.x + pad, y: bottom }, g);
+  const lines = [], words = name.split(' ');
+  let cur = '';
+  for (const w of words) {
+    const trial = cur ? cur + ' ' + w : w;
+    probe.textContent = trial;
+    if (measure(probe) <= maxW || !cur) cur = trial; else { lines.push(cur); cur = w; }
   }
-  if (sub) el('text', { class: 'bs', x: r.x + pad, y: r.y + r.h - pad }, g).textContent = sub;
+  lines.push(cur);
+  probe.remove();
+  lines.forEach((ln, i) => { el('text', { class: 'bt', x: r.x + pad, y: bottom - (lines.length - 1 - i) * LINE }, g).textContent = ln; });
+  let subEl = null;
+  if (sub) { subEl = el('text', { class: 'bs', x: r.x + pad, y: r.y + r.h - pad }, g); subEl.textContent = sub; }
+  const need = pad + lines.length * LINE + (sub ? 22 : 0) + 4;
+  const wide = [...g.querySelectorAll('text')].some(t => measure(t) > maxW + 0.5);
+  if (wide || need > r.h) console.error(`block overflow: "${name}"${sub ? ' / "' + sub + '"' : ''} does not fit a ${Math.round(r.w)}x${Math.round(r.h)} tile (${lines.length} lines, needs ${Math.round(need)}px). Widen the tile, raise its height, or shorten the name.`);
   return { g, cx: r.x + r.w / 2, cy: r.y + r.h / 2, set: s => { g.dataset.s = s; } };
 }
 // Chip. Only for things that travel. Classes: c-sec, c-focus, c-con.

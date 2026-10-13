@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check a technical-description page against ASD-STE100 Issue 9.
 
-Usage: check_ste.py PAGE/index.html --dictionary ste-dictionary.json [--concordance]
+Usage: check_ste.py PAGE/index.html [--dictionary ste-dictionary.json] [--concordance]
+
+The dictionary defaults to assets/ste-dictionary.json in the skill folder.
 
 Reads PAGE/glossary.json (declared technical nouns and verbs), the shared
 reviewed warnings in assets/ste-reviewed.json, and PAGE/reviewed.json when it
@@ -36,14 +38,20 @@ class Parser(argparse.ArgumentParser):
 
 AP = Parser()
 AP.add_argument("page")
-AP.add_argument("--dictionary", default="ste-dictionary.json")
+AP.add_argument("--dictionary", default=str(SKILL / "assets" / "ste-dictionary.json"))
 AP.add_argument("--concordance", action="store_true")
 ARGS = AP.parse_args()
 PAGE_DIR = Path(ARGS.page).resolve().parent
 if not Path(ARGS.dictionary).exists():
-    print(f"{ARGS.dictionary} not found. Run scripts/build_ste_dictionary.py on the ASD-STE100 PDF first.", file=sys.stderr)
+    print(f"{ARGS.dictionary} not found. The skill ships assets/ste-dictionary.json. To rebuild it for a new Issue, "
+          "run scripts/build_ste_dictionary.py (PDF) or scripts/build_ste_dictionary_from_text.py (text extraction).", file=sys.stderr)
     sys.exit(3)
 ENTRIES = json.load(open(ARGS.dictionary))
+if isinstance(ENTRIES, dict):  # compact form: {"meta", "fields", "entries": [[...], ...]}
+    fields = ENTRIES.get("fields")
+    ENTRIES = [dict(zip(fields, row)) if fields else row for row in ENTRIES["entries"]]
+    for e in ENTRIES:
+        e["approved"] = bool(e["approved"])
 GLOSS = json.load(open(PAGE_DIR / "glossary.json"))
 CATS = json.load(open(SKILL / "assets" / "ste-categories.json"))
 NLP = spacy.load("en_core_web_sm")
@@ -109,10 +117,18 @@ for s, lst in approved.items():
 APPROVED_ING = {"lighting", "opening", "routing", "servicing", "mating", "missing", "remaining", "something", "during"}
 
 # ---------------------------------------------------------------- technical nouns and verbs
+WORD = re.compile(r"[A-Za-z][A-Za-z0-9\-’']*|\d+(?:\.\d+)?[A-Za-z]*")
+
+
+def tokens(s):
+    return WORD.findall(s)
+
+
+# Glossary keys use the same tokenizer as the text, so "GPT-6.1 Sol" or "Z.ai" match the way they are typed.
 TN = {}
 for term, kind, cat, forms in GLOSS:
     for f in [term] + forms:
-        TN[tuple(f.lower().split())] = (term, kind, cat)
+        TN[tuple(tokens(f.lower()))] = (term, kind, cat)
 TN_KEYS = sorted(TN, key=len, reverse=True)
 PHRASE_KEYS = sorted((tuple(p.split()), p) for p in phrases)
 PHRASE_SURF = {}
@@ -216,13 +232,6 @@ def sentences(t):
     t = re.sub(r"(\d)\.(\d)", r"\1§\2", t)
     out = re.split(r"(?<=[.!?:])\s+(?=[A-Z“Q])|(?<=[.!?:])$", t)
     return [s.replace("§", ".").strip() for s in out if s and s.strip()]
-
-
-WORD = re.compile(r"[A-Za-z][A-Za-z0-9\-’']*|\d+(?:\.\d+)?[A-Za-z]*")
-
-
-def tokens(s):
-    return WORD.findall(s)
 
 
 def word_count(s):

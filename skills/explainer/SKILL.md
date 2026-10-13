@@ -2,10 +2,10 @@
 name: explainer
 description: "Build a bespoke explainer as an interactive HTML page, a narrated 3Blue1Brown-style video, or an ASD-STE100 technical description page. Invocation-only. Use for /explainer, $explainer, or an explicit request to use the explainer skill. Not for quick inline charts, ELI5 chat answers, product demo videos, or /explain lessons."
 metadata:
-  version: '0.11.0'
+  version: '0.15.0'
   source: https://x.com/karpathy/status/2105819303471976479
   owner: Matt Weigand
-  last-reviewed: '2026-10-11'
+  last-reviewed: '2026-10-12'
   review-when: "The TTS model changes, Manim moves past 0.21, the platform video tools change, the PPLX fonts in assets/fonts change, or a new ASD-STE100 issue replaces Issue 9."
 ---
 
@@ -37,3 +37,4 @@ Ask every time, before any research or drafting, even when the request names a f
 - Report the actual result of the mode's Check list and its limits. Never infer browser verification from code inspection.
 - List any claim you could not verify.
 - Never call output STE compliant, certified, or ASD approved. In Technical description mode, say that a script examined the page and that ASD did not.
+- When the execution target is a RemoteBox, the website deploy tool is unavailable there (seen 2026-10-12). Copy the built page to the Cloud sandbox with the file-copy tool, switch to Cloud, deploy, then switch back.
