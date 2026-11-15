@@ -42,7 +42,7 @@ For every apparent piece of judgment, ask in sequence:
 0. **Does this need live judgment at all?** If the inputs, order, and outcome rule are fixed, the "decision" is an over-specified pipeline. Delete the live judgment and implement the sequence deterministically. This finding does not relocate to a bucket.
 1. **Steering or fact?** Output format, reasoning scaffolds, and hypothesis-vs-observed marking are steering. Genuine steering stays in prompt-model work.
 2. **If a fact: chosen or predictive?** A chosen fact is policy set by fiat, such as a banned phrase, boundary, or required field. Chosen facts become owned data. A predictive fact claims a correlation with an outcome and needs an outcome grade before becoming authoritative.
-3. **Machine-checkable, and consequential if wrong once?** Mechanical verifiability makes a code check possible. High-consequence misses get deterministic protection. Low-consequence checkable preferences may remain prompt-model steering without becoming a finding when a code path would cost more than the failure. Choose pre-hoc enforcement when the action must be blocked; choose post-hoc detection or alerting when observation plus recovery is sufficient.
+3. **Machine-checkable, and consequential if wrong once?** Mechanical verifiability makes a code check possible. High-consequence misses get deterministic protection. Low-consequence checkable preferences may remain prompt-model steering without becoming a finding when a code path would cost more than the failure. Choose pre-hoc enforcement when the action must be blocked; choose post-hoc detection or alerting when observation plus recovery is sufficient. Prefer banning a pattern in code over detecting it. A check an agent can trip should name the root cause and the fix in its failure message. Pair a new check with cleanup of existing violations, because agents copy patterns already present.
 4. **Who writes it, and is the write checked?** Name the writer for each owned-data store. Where the model writes, require a deterministic check before an authoritative, consequence-bearing write or promotion; otherwise mark the value as model-authored and ungraded. A passing check after that authoritative write does not satisfy this requirement.
 5. **Where else does the same chosen policy live?** Inspect directly connected targets that consume, generate, or restate it. If the policy has multiple independent homes, name one owner and make the other surfaces reference or retrieve it.
 
@@ -58,7 +58,7 @@ The fifth question crosses target boundaries but stays bounded. Search only conn
 
 ## Check status
 
-Render `checked` only when a relevant deterministic check has evidence of passing for the named property and scope. The check may run before or after a write. Render a missing, failed, skipped, or unverified check as `unchecked`, and name that state. Observed runs, tests, or logs can supply evidence; identify their scope rather than treating tests as proof that a live write path invokes the check. Writer exposure names the property, evidence, timing, and whether failure blocks the authoritative write or promotion. A passing post-write check can render as `checked` while missing pre-write protection remains a finding under question 4.
+Render `checked` only when a relevant deterministic check has evidence of passing for the named property and scope. The check may run before or after a write. Render a missing, failed, skipped, or unverified check as `unchecked`, and name that state. Observed runs, tests, or logs can supply evidence; identify their scope rather than treating tests as proof that a live write path invokes the check. A verification artifact such as a screenshot or trace is evidence only for the property it shows. Writer exposure names the property, evidence, timing, and whether failure blocks the authoritative write or promotion. A passing post-write check can render as `checked` while missing pre-write protection remains a finding under question 4.
 
 ## What Healthy And Unhealthy Look Like
 
@@ -68,4 +68,4 @@ Unhealthy: prompt-model files are the largest load-bearing surface, policy is du
 
 ---
 
-*Owner: Matt Weigand. Last reviewed: 2026-10-07. Re-review when the routing sort, consequence model, cross-target boundary, or writer-exposure model changes materially.*
+*Owner: Matt Weigand. Last reviewed: 2026-11-14. Re-review when the routing sort, consequence model, cross-target boundary, or writer-exposure model changes materially.*

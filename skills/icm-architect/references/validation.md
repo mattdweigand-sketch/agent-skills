@@ -15,6 +15,7 @@ Inspect the exact target and version. Use the [conventions](conventions.md) and 
 9. **Specifications.** Match outcome and acceptance criteria to the consumer. The video-production WHAT/WHEN versus HOW split is not a universal rule for software architecture.
 10. **Size and naming.** Apply the conventions' review signals and naming rules. Do not split sources automatically or scaffold unused empty folders.
 11. **Prerequisites and execution.** Verify required tools or report the unverified prerequisite. Check added helpers against [agent criteria](conventions.md#roles-and-separate-agents) and automation against [execution allocation](conventions.md#execution-allocation), including comparison with a known manual result. Check authored Markdown, local references, and unclear terminology.
+12. **Enforcement.** Flag consequential boundaries that only prose describes. The `60-30-10` skill owns where they belong. Recommend running it rather than deciding here.
 
 For an audit, report findings without editing. For an authorized repair, fix failed checks and rerun them.
 
