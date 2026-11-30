@@ -1,80 +1,58 @@
 ---
 name: build
-description: "Interview the user to define a useful result, then build it and check the evidence. Use for /build, $build, or requests for an interview-led build workflow. Covers tools, documents, spreadsheets, skills, workflows, and prototypes. Skip ordinary questions, review-only requests, and trivial edits unless explicitly invoked."
+description: "Four-gate build workflow: memo, fast proof of concept, test-table hardening, ship. Use only for /build or when the user asks for the build workflow on a new tool, automation, skill, or document. Not for websites, edits to existing work, bug fixes, or review-only requests."
 ---
 
 # Build
 
-Learn what the user needs through a focused interview, build the result, and check that it serves its purpose. A sketch, personal tool, reusable workflow, or finished document can each be a complete result. If the user asks only for a plan or review, deliver that and keep the work read-only.
+Four gates in order. Do not start a gate until the previous one passes. A plan-only or review-only request stays read-only.
 
-## Interview before building
+## 1. Memo
 
-First read the relevant conversation and existing work. Separate what the user has already decided from missing information and assumptions. Do not ask them to repeat answers or supply facts you can inspect.
+Read the conversation and existing work first. Ask only for what is missing, one question at a time, with a recommended answer. Cover:
 
-Ask the question whose answer would most change what you build or how you check it. Prefer one focused question at a time. Group up to three closely related questions when that is easier to answer. Use the available question tool when suitable. Wait for the answers before doing work that depends on them. Read-only inspection can continue meanwhile.
+1. What it is.
+2. Who it is for. Name a real person.
+3. What it is not. This is the scope limit.
+4. What done looks like, in observable terms.
+5. The smallest version that proves it is possible.
+6. The features or contents it needs.
 
-Use plain language and concrete examples. Offer a small set of choices with a recommendation when it helps, and allow a different answer. Keep routine technical choices with the agent. If the user is unsure, propose a small example or experiment that can help them decide.
+Write the memo to a file in the working folder. Do not build until all six are answered. Turn "simple", "reliable", or "good" into an example or limit.
 
-Cover the gaps that matter from the following areas. These are interview topics, not a questionnaire to ask in full.
+## 2. Proof of concept
 
-| Area | What to learn |
-|---|---|
-| Purpose and use | Who will use this, what they want to accomplish, and where or how they will use it |
-| A real example | A typical input or starting situation and the result the user expects |
-| Scope and limits | What belongs in this version, what is excluded, what must stay unchanged, and any relevant time, cost, data, or access limits |
-| Quality | What would make the result useful or disappointing, with a reference or counterexample when helpful |
-| Proof and ownership | What evidence would show success, how it can be checked, and any access or judgment only the user can provide |
+Answers "can this be done". Not "is it ready".
 
-Follow up when an answer still permits materially different builds. Turn words such as "simple," "reliable," or "good" into an example, limit, or observable result. Surface contradictions and ask the user to resolve consequential tradeoffs. Do not silently choose on their behalf.
+1. Cut list. State what will not be built, what existing tools replace, and whether it needs building at all. If it does not, stop and say so.
+2. Time cap. Estimate the time, cut it by 75 percent, and build to that.
+3. Build only the smallest version from the memo. Keep one point of view. Park every "more features" idea in a list instead of building it.
+4. Run it on one real example from the interview. Show the user the result and the parked list. If the user is present or the result is external-facing, wait for a go before hardening. Otherwise continue.
 
-Stop interviewing when the intended result and important boundaries are clear enough to build and check. Scale the interview to the task. If the supplied context already answers the needed questions, summarize it and proceed. If the user asks you to choose, state reasonable assumptions and work within that authority. For exploration, agree on what the first artifact should help them learn instead of inventing finished requirements.
+## 3. Harden
 
-## Turn the answers into a build brief
+A proof of concept that worked once is not done.
 
-Before substantial building, give a short brief with the deliverable, scope, constraints, and checks. For each material requirement, connect the expected result to a feasible check, the evidence it will produce, and who will run or judge it. Derive technical checks from the user's examples rather than asking them to design tests.
+1. Cut scope first.
+2. Write a table of 5 to 10 rows from the memo's "what done looks like". Columns: behavior, test, launch-blocking bar, good-enough bar.
+3. Run every row against the real result. Report pass or fail with the evidence. A completion claim or a success message is not evidence.
+4. Fix failures and rerun. If a component fails more than about 20 percent of the time and cannot be fixed, remove it unless the user keeps it.
+5. Stop when every row clears its launch-blocking bar. Do not chase perfect.
 
-Distinguish what the user specified, what you propose, and any unresolved choice that would block the work. Do not present proposed defaults as agreed answers. Missing user decisions stay open until answered. Once the brief follows from the answers and existing authorization, proceed without a routine extra approval question.
+Scale rigor to the cost of an error. A one-off artifact gets 2 or 3 rows. Anything unattended gets the full table. The 75 percent and 20 percent figures are the video creator's heuristics, not Wang's. State them as defaults.
 
-Keep evidence and verification distinct. Producing an artifact or test report is one step. Inspecting it against the agreed result is another. Assign the agent the building and checks it can perform, and identify only the access or judgment that needs another owner.
+Tell mechanical checks from judgment and name what only the user can judge.
 
-## Build the useful version
+## 4. Ship
 
-Confirm that the required inputs, tools, and access are available before work that depends on them. Continue independent work when another part needs user input.
+Lead with the artifact. State what was checked, what failed and was cut, and any open user decision. Link the memo and test table. Invoking `/build` does not authorize sending, publishing, deploying, or widening scope.
 
-Follow the owning workspace's rules and use relevant artifact skills for their specific methods. Keep existing approval gates intact.
+## Rules
 
-Build a complete example or usable slice early when it can test the approach. Inspect it, fix what the evidence shows, and extend it until the requested scope is complete. Do not stop at a plan, scaffold, or first slice when the user asked for the finished artifact.
+- Keep existing approval gates in the owning workspace.
+- If a required check cannot run, say what remains unverified.
+- Do not weaken a bar to pass it.
 
-Keep effort proportional. A one-off artifact may need only direct inspection. Add reusable machinery, broad test suites, release work, or extra review only when the task warrants them. Production readiness is a task-specific choice.
+---
 
-## Check the result
-
-Run the checks defined in the brief against the actual result where possible. A tool's success message or an agent's completion claim is evidence of an action, not proof of the whole task.
-
-Use the smallest check that can expose a meaningful failure.
-
-| What is being built | Useful checks |
-|---|---|
-| Document or deck | Read it against the brief, trace key claims to sources, and inspect the rendered output where layout matters |
-| Spreadsheet or analysis | Check a known example, trace inputs and formulas, and inspect the conclusions |
-| Tool or automation | Run a representative task and a relevant failure case in the intended environment when accessible |
-| Skill or workflow | Walk through a realistic request and inspect the resulting decisions or output |
-| Sketch or prototype | Check that it makes the idea concrete enough to answer the agreed question |
-
-For a bug fix, reproduce the problem where feasible and show that the same check passes after the change. For reusable work, include an edge case when it could expose a real weakness.
-
-Separate mechanical checks from judgment. A valid file does not prove a useful result. Check clarity, fit, and usefulness against the brief, and identify choices that still need the user's judgment.
-
-Use a separate reviewer when the cost of a missed error warrants it and delegation is permitted. Give them the requirement and artifact, not just the builder's summary. A second agent's agreement is another judgment, not ground truth. Do not describe self-review as independent verification.
-
-## Resolve gaps
-
-When a check fails, use it to narrow the cause and revise the result. Do not weaken the success criteria just to pass. Change the approach when repeated attempts produce no new evidence. Escalate only the missing input, decision, or access needed to proceed.
-
-If a required check cannot run, distinguish what was built from what remains unverified. A substitute check supports only the claim it actually tests.
-
-## Hand over
-
-Lead with the artifact or result. Briefly state what was checked and any material gap or remaining user decision. Link to the actual files or evidence when useful.
-
-Keep the brief and evidence in the task by default. Create separate plans, logs, or tracking files only when they serve the requested work. Invoking `/build` does not itself authorize sending, publishing, deploying, or expanding the scope.
+Owner: Matt Weigand. Last reviewed: 2026-11-30. Source: Austin Marchese, "Stop Building Claude Projects Nobody Wants. Copy Alexandr Wang Instead", https://youtu.be/ZAe1nZKChfE, published 2026-11-17.

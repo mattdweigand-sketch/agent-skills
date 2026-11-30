@@ -13,7 +13,7 @@ Each skill keeps its full workflow in `skills/<skill-name>/SKILL.md`.
 | Skill | Description |
 |---|---|
 | `60-30-10` | Evaluate whether load-bearing judgment is routed to owned data, deterministic code, or prompt-model work. |
-| `build` | Interviews the user to define the result, builds it, and checks it against the agreed requirements. Covers tools, documents, spreadsheets, skills, workflows, and prototypes. |
+| `build` | Takes new tools, automations, skills, and documents through four gates: a memo, a quick proof of concept, test-table hardening, and handoff. |
 | `explain` | Creates responsive HTML lessons when explicitly invoked, with a focused teaching approach and selected ASD-STE100 writing methods. |
 | `explainer` | Creates interactive HTML explainers, narrated 3Blue1Brown-style videos, or ASD-STE100 technical description pages when explicitly invoked. |
 | `icm-architect` | Designs processes and knowledge as walkable folder-based workspaces, or restructures existing folders to follow ICM conventions. |
