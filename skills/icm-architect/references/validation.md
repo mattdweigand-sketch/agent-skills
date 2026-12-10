@@ -2,6 +2,21 @@
 
 Inspect the exact target and version. Use the [conventions](conventions.md) and relevant [templates](templates.md); report pass, gap, requested adaptation, not applicable, or unverified with file evidence. First identify whether the target is one workspace, a collection, or a staged pipeline. Do not require unused stages, questionnaires, or reference folders.
 
+## Walk test
+
+Walk it cold, as an agent with no memory:
+
+- From the root, can you answer where am I and where do I go for the current task within the entry file plus at most two more reads?
+- Pick any working folder. Does its contract name exact input paths, the job, the output, and the check?
+- Can you state status purely from what is on disk, including `check.md` verdicts?
+- Is any routing file carrying content? Move it to a shelf and leave a pointer.
+- Is any fact stored in two places? Pick one home and link from the other.
+- Does `python3 -I _tools/links.py` pass (or, without Python, does every followed link resolve)? It covers links inside the tree; outside consumers are the owner's list.
+- Does one contract plus its inputs stay under about 8,000 tokens?
+- Is every broken default explained where it breaks?
+
+Then run the chosen form's own walk test. When a step fails, fix the structure by moving or splitting files, not by adding explanation.
+
 ## Checks
 
 1. **Routing and coverage.** Resolve task routes and declared inputs, identify producers of generated inputs, and check actual reads against [selective routing](conventions.md#pattern-4-selective-section-routing). Inspect useful exclusions as well as inclusions. Apply [loading and access](conventions.md#loading-and-access).
@@ -10,7 +25,7 @@ Inspect the exact target and version. Use the [conventions](conventions.md) and 
 4. **Conditional sections.** Every `{{?SECTION}}...{{/SECTION}}` block wraps a complete section. Flag inline wrapping.
 5. **Handoffs.** Match producer outputs to consumer inputs, including deliberate external systems. Check source/draft/review status and preservation of uncertainty against [handoff rules](conventions.md#pattern-2-stage-handoffs-via-output-folders). A standalone task needs an output destination, not an invented consumer.
 6. **Ownership and freshness.** Flag duplicate authority, stale active directions, missing dates where currency matters, and unexplained consequential decisions. Allow short local context. Report unknown currency instead of assuming freshness.
-7. **Contracts and review.** When stages exist, their overview outputs and human checks agree with contracts. Checkpoint step numbers resolve, with reviewer, artifact, criteria, and decision; None has a reason. Apply [checkpoint guidance](conventions.md#pattern-11-checkpoints) without reopening settled decisions.
+7. **Contracts and checks.** When stages exist, overview outputs and checks agree with contracts. Each contract names exactly one concrete check; non-person checks write `check.md`. Apply [check guidance](conventions.md#pattern-11-checks) without reopening settled decisions.
 8. **Quality and evidence.** Assess observable acceptance criteria. For source-derived items, inspect supporting references and certainty under [selective routing](conventions.md#pattern-4-selective-section-routing); report contradictions. Keep workspace checks proportional to the task.
 9. **Specifications.** Match outcome and acceptance criteria to the consumer. The video-production WHAT/WHEN versus HOW split is not a universal rule for software architecture.
 10. **Size and naming.** Apply the conventions' review signals and naming rules. Do not split sources automatically or scaffold unused empty folders.

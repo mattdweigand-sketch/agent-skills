@@ -12,7 +12,7 @@ The lessons' map, rooms, and tools model is a teaching simplification. The expan
 |---|---|---|
 | 0: `AGENTS.md` | Entry map | Purpose, actual folder map, task routes, shared conventions |
 | 1: Workspace `CONTEXT.md` | Local guidance | Task inputs, process, outputs, quality criteria; pipeline table if needed |
-| 2: Stage `CONTEXT.md` | Optional stage contract | Inputs, Process, Outputs, Checkpoints, and applicable Audit |
+| 2: Stage `CONTEXT.md` | Optional stage contract | Inputs, Process, Outputs, Check |
 | 3: References | Reusable guidance | Voice rules, design systems, conventions, domain skills |
 | 4: Working artifacts | Per-run material | Sources, drafts, code, previous-stage outputs |
 
@@ -24,9 +24,21 @@ Determine an input's role from its use and authority for the current consumer, n
 
 Start with one agent following task-specific instructions and tools. A role, folder, or stage does not require a separate agent. When delegation is authorized and supported, add a helper for independent work that benefits from parallel execution, a task whose context would overwhelm the main session, or continuous work that needs a separate supported runtime. Name the bounded job, inputs, output, and handoff; weigh the benefit against token use, waiting, and coordination costs. A monitoring role alone does not authorize scheduling or persistent execution.
 
+## Entry file and pointers
+
+`AGENTS.md` is the entry file. An agent that reads another name gets a one-line pointer, never a second hand-maintained copy (syntax as of October 2026):
+
+| File | Contents | Agent |
+|---|---|---|
+| `CLAUDE.md` | `@AGENTS.md` | Claude Code |
+| `GEMINI.md` | `@./AGENTS.md` | Gemini CLI |
+| Any other required name | `Read AGENTS.md first.` | Other agents |
+
+Create pointers only for agents the owner uses, always including the one in use. In an existing repo, preserve established entry-point ownership: when an existing `CLAUDE.md` holds content, give that content a home in `AGENTS.md` or a shelf before reducing it to a pointer, and only with authorization. The first heading of every file names it and its job, so `grep -rm1 '^# ' .` lists any tree.
+
 ## Loading and access
 
-`AGENTS.md` is the template convention. Connect entry guidance through the active agent's supported instruction mechanism, or provide it explicitly. Preserve established entry-point ownership instead of creating competing instruction files.
+Connect entry guidance through the active agent's supported instruction mechanism, or provide it explicitly.
 
 Verify the named instructions were read and required skills are available and loaded using the environment's supported mechanism. A filename, routing-table entry, or skill folder alone proves neither. Folder separation and routing exclusions guide context selection; access isolation requires tool permissions and the execution environment.
 
@@ -34,7 +46,7 @@ Select sources for the intended audience and use. Internal notes may support a p
 
 ## Pattern 1: Stage contracts
 
-Use the [stage template](templates.md#stage-contract) for actual sequential work. Inputs, Process, and Outputs express Input, Do, and Output. Checkpoints declares the Human check; Audit is the agent's quality check. A stage without human review states None and why, without adding a pause. One simple task does not need a separate stage contract.
+Use the [stage template](templates.md#stage-contract) for actual sequential work. Inputs, Process, Outputs, and Check express the walkthroughs' Input, Do, Output, and Human check. Inputs are exact backticked paths split into working (this run) and reference (every run). One simple task does not need a separate stage contract.
 
 ## Pattern 2: Stage handoffs via output folders
 
@@ -50,7 +62,7 @@ Keep execution dependencies acyclic. A stage can consume an earlier stage's outp
 
 ## Pattern 4: Selective section routing
 
-Name the needed files and sections, plus concrete exclusions where they help prevent irrelevant context from entering a task. Use the routing templates' **Do NOT load** column; write None when no exclusion is useful. Exclusions do not override required entry instructions.
+Name the needed files and sections, plus concrete exclusions where they help prevent irrelevant context from entering a task. Use the routing tables' **Do NOT load** column or the stage contract's Do NOT load line; write None when no exclusion is useful. Exclusions do not override required entry instructions.
 
 | File | Section to load | Do NOT load | Why |
 |---|---|---|---|
@@ -79,6 +91,8 @@ Name required tools and check their availability. For missing setup knowledge, l
 
 For each task step, identify what existing tools or code can execute, what needs model interpretation, and what requires human judgment. Reuse available tools first. Prefer a supported export or API to repeated interface clicks when it fits the task and permissions. A repeatedly predictable step with fixed rules is a candidate for a narrow script; keep work requiring interpretation with the model and responsible person.
 
+A step that is code names its command, run from the workspace root, for example `` Run `python _tools/count_rows.py stages/03_tally/output/rows.csv` ``: the command is the step. A stage may keep `examples/` with one real input and one good output, listed under Inputs. In a working ICM, fold a stage nobody edits, script a check that never fails, and split a contract that keeps growing.
+
 Give new automation clear inputs and outputs, preserve established code locations, and add its command and use condition to the task route. Compare it with a known manual result using representative inputs and task-appropriate failure cases before relying on it. Automate one demonstrated step at a time. Repeatable execution does not establish semantic correctness, and code invoking a learned model still needs its output checked. A scripts folder and a separate composition audit are optional, not prerequisites.
 
 ## Trigger keywords
@@ -86,7 +100,7 @@ Give new automation clear inputs and outputs, preserve established code location
 Add triggers only when used:
 
 - `setup`: collect unresolved system-level configuration through the [questionnaire](templates.md#questionnaire), using known values directly.
-- `status`: inspect declared output locations and report progress against the stage's quality and review requirements. Distinguish an existing artifact from a completed, reviewed stage.
+- `status`: scan declared output locations and any `check.md` verdicts, and report progress against each stage's check. An artifact without a recorded pass is unreviewed.
 
 ## Naming conventions
 
@@ -108,13 +122,13 @@ Bundle skills that supply runtime domain knowledge, such as document formatting 
 
 A specification defines the intended outcome and acceptance criteria for its consumer. In video production, it may define beats, approximate timing, visual meaning, audio cues, and color flow, leaving frames, component implementation, and pixel placement to the build stage. Other domains may need architecture and implementation constraints in the spec; use criteria appropriate to the work.
 
-## Pattern 11: Checkpoints
+## Pattern 11: Checks
 
-For creative stages, identify a review point after a complete unit of work: who reviews which artifact, what they check, and the decision before continuing. Place it between process steps. Linear stages can declare None with a reason. Use supplied decisions and existing authorization rather than asking again for settled choices.
+Every step ends at exactly one check, stated as a concrete act by a person, a script, or a small model, never a vague "review". Place the person where judgment matters most: surfacing the judgment call (an outline, a plan) as an editable file before expensive downstream work is where correction is cheapest. Expect heavy editing at the first and last stages and light editing in the middle.
 
-## Pattern 12: Stage audits
+A check that is not a person writes `check.md` beside the output, first line `pass` or `fail: <why>`. A fail stops the run there. A person's check is recorded in existing review metadata or by editing the output in place. File presence alone never establishes a pass. Creative and build stages need specific quality criteria; extraction needs source-fidelity checks for consequential claims. Use supplied decisions and existing authorization rather than asking again for settled choices.
 
-Creative and build stages need specific quality checks before an output is treated as ready. Extraction also needs source-fidelity checks when consequential claims are involved. Revise failed work before handing it on. A simple workspace can state the relevant check locally without a separate stage or audit file.
+## Pattern 12: Bounded retries
 
 For an actual iterative stage, set an appropriate attempt, time, or cost limit. At that limit, return the best attempt with unresolved failures and its readiness stated. Do not introduce retries into every task.
 
@@ -132,4 +146,4 @@ Keep reusable code configuration, such as colors, fonts, or timing, in shared fi
 
 ## Quality guardrails
 
-Review context files over 80 lines and maintained workspace references over 200 lines for repetition or useful section routing. These are review signals, not automatic splitting rules for sources or template collections. Use plain language, valid Markdown, and `.gitkeep` only for required empty folders that must persist in Git.
+Keep each step's full load (entry, contract, references, inputs) under about 8,000 tokens; if it grows, split the stage, tighten Inputs, or push detail into a reference the contract points at. Review context files over 80 lines and maintained workspace references over 200 lines for repetition or useful section routing. These are review signals, not automatic splitting rules for sources or template collections. Use plain language, valid Markdown, and `.gitkeep` only for required empty folders that must persist in Git.

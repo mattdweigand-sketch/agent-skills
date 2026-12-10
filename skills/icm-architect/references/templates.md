@@ -32,7 +32,7 @@ Use for `AGENTS.md`. Route a collection to its workspaces; for one workspace, pl
 [Brief locally owned rules or links to canonical guidance.]
 ````
 
-Include only actual responsibilities and useful exclusions. Add `setup`, `status`, or skill routes only when used.
+Include only actual responsibilities and useful exclusions. Add `setup`, `status`, or skill routes only when used. Keep the file under about 60 lines, and add the [pointer files](conventions.md#entry-file-and-pointers) the owner's agents need.
 
 ## Workspace context
 
@@ -75,7 +75,7 @@ Use when a planning decision needs a durable handoff. Reuse an existing record r
 
 ## Pipeline overview
 
-Use instead of the simple workspace context when sequential handoffs need separate contracts. Add only needed stages; preserve established artifact locations. Human checks summarize the corresponding contract.
+Use instead of the simple workspace context when sequential handoffs need separate contracts. Add only needed stages; preserve established artifact locations. Checks summarize the corresponding contract.
 
 ````markdown
 # [Workspace]
@@ -84,10 +84,12 @@ Use instead of the simple workspace context when sequential handoffs need separa
 
 ## Pipeline
 
-| Stage and contract | Command or trigger | Output artifact | Human check |
+| Stage and contract | Command or trigger | Output artifact | Check |
 |---|---|---|---|
-| [Stage 1](stages/01-[name]/CONTEXT.md) | [Command or request] | [Artifact and location] | [Review decision, or None and why] |
-| [Stage 2](stages/02-[name]/CONTEXT.md) | [Command or request] | [Artifact and location] | [Review decision, or None and why] |
+| [Stage 1](stages/01-[name]/CONTEXT.md) | [Command or request] | [Artifact and location] | [Who or what checks] |
+| [Stage 2](stages/02-[name]/CONTEXT.md) | [Command or request] | [Artifact and location] | [Who or what checks] |
+
+Status is what exists: a stage is complete when its `output/` holds an artifact and its check passed. Nothing moves to the next stage until the last one's check passes.
 
 ## Shared resources
 
@@ -98,7 +100,7 @@ Use instead of the simple workspace context when sequential handoffs need separa
 
 ## Stage contract
 
-Use for each actual stage's `CONTEXT.md`. Keep steps concrete enough to produce a reviewable artifact. A short local rule can stay in its relevant section.
+Use for each actual stage's `CONTEXT.md`. Keep steps concrete enough to produce a reviewable artifact. Inputs stay a list of exact backticked paths so `_tools/links.py` can check them. A short local rule can stay in its relevant section.
 
 ````markdown
 # [Stage]
@@ -107,38 +109,27 @@ Use for each actual stage's `CONTEXT.md`. Keep steps concrete enough to produce 
 
 ## Inputs
 
-| Source | File/Location | Section/Scope | Do NOT load | Why |
-|---|---|---|---|---|
-| Task input or previous stage | [Artifact location] | Full file | None | Material to transform |
-| Reference | `references/example.md` | [Relevant section] | [Unneeded sections] | [Applicable guidance] |
+- Working (this run): `../01-[previous-stage]/output/[topic]-[artifact].md` (full file: material to transform)
+- Reference (every run): `references/example.md` ([relevant section]: [applicable guidance])
+- Example (optional): `examples/` (one real input and one good output to match)
+
+Do NOT load: [what an eager agent would wrongly pull in, and why; or None]
 
 ## Process
 
-1. Read the declared inputs; report any coverage gaps
-2. [Concrete transformation or drafting step]
-3. [Apply the checks and handoff below]
-
-## Checkpoints
-
-<!-- For no human review, replace the table with None and why. -->
-
-| After Step | Agent Presents | Human Decides |
-|---|---|---|
-| [Step number] | [Artifact or options] | [Reviewer, criteria, and decision] |
-
-## Audit
-
-<!-- Omit if inapplicable. Revise failed work before handing it on. -->
-
-| Check | Pass Condition |
-|---|---|
-| [Quality or source-fidelity check] | [Observable acceptance criterion] |
+1. If an input is missing or empty, stop and say which
+2. [Concrete transformation; a step that is code names its command, run from the workspace root]
+3. [Hard limits worth restating: length, count, format]
 
 ## Outputs
 
 | Artifact | Location | Format |
 |---|---|---|
-| [Name] | [Canonical location] | [Format and draft/review status] |
+| [Name] | `output/[topic]-[artifact].md` | [Format] |
+
+## Check
+
+[One concrete act and its pass condition: a person reads the draft and confirms [criterion] / `python _tools/[script].py` confirms [property] / a small model answers [question]. A non-person check writes `check.md` beside the output, first line `pass` or `fail: <why>`; a fail stops the run.]
 ````
 
 ## Questionnaire

@@ -45,4 +45,15 @@ Source: [How I'd Learn AI From Zero in 2026 (the full free course)](https://www.
 
 These are short paraphrases and authored adaptations. Captions may contain recognition errors and timestamps are approximate. Audiovisual content, linked materials, historical claims, and productivity anecdotes were not independently verified. Full captions are retained in the wiki's raw evidence, not bundled here.
 
+## Additional source review: 2026-12-10
+
+Source: [Stop Building AI Agents. One Folder Helped Me Make $753,000 in 3 Months](https://www.youtube.com/watch?v=KLRIjQHptxo), channel Jake Van Clief, English auto-generated captions retrieved 2026-12-10. Short paraphrases:
+
+- [5:53-6:47](https://www.youtube.com/watch?v=KLRIjQHptxo&t=353s): the entry file is a small map of the folder; a `CLAUDE.md` can just say read `AGENTS.md`.
+- [22:52-24:20](https://www.youtube.com/watch?v=KLRIjQHptxo&t=1372s): every harness injects a named Markdown file before the model runs, so the same folder works across agents.
+- [28:40-29:30](https://www.youtube.com/watch?v=KLRIjQHptxo&t=1720s): use harness primitives such as connectors before building a separate agent or automation; keep the person in the loop.
+- [27:30-28:00](https://www.youtube.com/watch?v=KLRIjQHptxo&t=1650s): structure follows how the owner thinks and the questions they ask daily.
+
+Income figures, product claims, and the hosted platform were not verified. The video names the `icm-architect` repository, reviewed above in the [source record](provenance.md#source-record).
+
 See the maintained [conventions](../conventions.md), [templates](../templates.md), [validation](../validation.md), and [examples](../examples.md) for application. Course examples do not authorize access or publication.

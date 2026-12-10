@@ -12,6 +12,16 @@ Source: the user-supplied `Interpretable-Context-Methodology-main` snapshot, che
 | `_core/templates/*.md and _core/placeholder-syntax.md` | `97d84535d07cf9023241b1026b5edd8261b24d22ee0a27d745917119f65ed16a` |
 | `workspaces/workspace-builder/stages/*/CONTEXT.md` | `3eee615cbb618c40ef065e6edc705d9d313baf452ccf00ddb4c9083745c04a1c` |
 
+Second source: [`RinDig/icm-architect`](https://github.com/RinDig/icm-architect), cloned at commit `8bc2f56` (2026-10-23) on 2026-12-10. The previous local download matched its July 2026 state (`8f9cdf9`) with a later local Perplexity adaptation. The 2026-12-10 update adopted the three primitives, defaults-with-reasons, one check per step with `check.md` verdicts, entry pointer syntax, the ladder and loss cases, the 8,000-token step budget, the Build interview, the five-role restructure classification, the five forms, the System map and bundle-from-sources methods, and `links.py`, `index.py`, and `quotes.py`. It did not adopt `viz.py` (loads libraries from a public CDN), the third-party graph-tool suggestion, or upstream's removal of local safety, evidence, and repair rules.
+
+| Upstream paths at `8bc2f56` | SHA-256 group fingerprint |
+|---|---|
+| Copied references, scripts, and form card templates (16 files) | `9d4be3d810eb278b140e64c8bfc741c9ace2c539b9b6180ed981ffb3c30b2a93` |
+
+Copied references were adapted: links point to this package's templates and conventions, the graph-tool paragraph and `viz.py` mention were replaced, and em dashes were removed. Card templates are unmodified. `index.py` has one local change so it runs on Python 3.9: it writes `_index.md` through `open()` instead of `write_text(newline=)`, which needs 3.10. The fingerprint above identifies the upstream bytes.
+
+The `RinDig/Interpretable-Context-Methodology` repository had no commits after 2026-07-25 as of 2026-12-10; the 2026-10-01 snapshot below is current.
+
 Each fingerprint hashes a UTF-8 JSON object mapping relative POSIX file paths to their whole-file SHA-256 hashes, with sorted keys, no spaces, and no trailing newline.
 
 Walkthrough evidence is paraphrased from English auto-generated captions retrieved on 2026-10-01:
@@ -21,7 +31,7 @@ Walkthrough evidence is paraphrased from English auto-generated captions retriev
 
 Course-derived additions and the 2026-10-06 and 2026-10-07 source reviews are summarized with links in [lesson notes](lesson-notes.md); full source text is not distributed in this package. The [example index](../examples.md) contains compact authored adaptations.
 
-Deliberate adaptations include task-sized workspaces, optional pipelines, concise local context, source coverage, explicit review roles, and comparable repair runs. These supersede earlier blanket pipeline and context-purity requirements. Safe-migration checks came from `mattdweigand-sketch/agent-skills` commit `ae2ae17`; they are local safeguards, not requirements attributed to the videos.
+Deliberate adaptations include task-sized workspaces, optional pipelines, concise local context, source coverage, explicit review roles, and comparable repair runs. These supersede earlier blanket pipeline and context-purity requirements. Upstream's skeletons are treated as full shapes to scale down, not required starting trees. Safe-migration checks came from `mattdweigand-sketch/agent-skills` commit `ae2ae17`; they are local safeguards, not requirements attributed to the videos.
 
 ## Upstream notices
 
